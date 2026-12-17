@@ -5,6 +5,7 @@
 package frc.robot;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
 import java.util.List;
@@ -21,5 +22,10 @@ class ConstantsTest {
             Constants.Drive.kBackRightCanId);
 
     assertEquals(ids.size(), new HashSet<>(ids).size());
+  }
+
+  @Test
+  void currentLimitStaysAtOrUnderTheFuse() {
+    assertTrue(Constants.Drive.kCurrentLimitAmps <= Constants.Drive.kFuseAmps);
   }
 }

@@ -34,6 +34,8 @@ public class DriveSubsystem extends SubsystemBase {
 
   private final DifferentialDrive m_differentialDrive;
 
+  private int m_outputPercent = Constants.Drive.kMinOutputPercent;
+
   public DriveSubsystem() {
     SparkMaxConfig limits = new SparkMaxConfig();
     limits.idleMode(IdleMode.kBrake).smartCurrentLimit(Constants.Drive.kCurrentLimitAmps);
@@ -67,7 +69,37 @@ public class DriveSubsystem extends SubsystemBase {
 
     m_differentialDrive = new DifferentialDrive(m_frontLeft::set, m_frontRight::set);
     m_differentialDrive.setDeadband(Constants.Drive.kDeadband);
-    m_differentialDrive.setMaxOutput(Constants.Drive.kMaxOutput);
+    applyOutputLimit();
+  }
+
+  /** One click of the right stick. Stops at full output. */
+  public void shiftUp() {
+    m_outputPercent = nextOutputPercent(m_outputPercent, Constants.Drive.kOutputStepPercent);
+    applyOutputLimit();
+  }
+
+  /** One click of the left stick. Stops at half output. */
+  public void shiftDown() {
+    m_outputPercent = nextOutputPercent(m_outputPercent, -Constants.Drive.kOutputStepPercent);
+    applyOutputLimit();
+  }
+
+  /**
+   * Next speed cap, in percent. The result stays inside the half-to-full band.
+   *
+   * @param currentPercent current cap
+   * @param deltaPercent signed step, percent of full output
+   * @return capped percent
+   */
+  static int nextOutputPercent(int currentPercent, int deltaPercent) {
+    int next = currentPercent + deltaPercent;
+    if (next < Constants.Drive.kMinOutputPercent) {
+      return Constants.Drive.kMinOutputPercent;
+    }
+    if (next > Constants.Drive.kMaxOutputPercent) {
+      return Constants.Drive.kMaxOutputPercent;
+    }
+    return next;
   }
 
   /**
@@ -84,6 +116,11 @@ public class DriveSubsystem extends SubsystemBase {
   public void periodic() {
     SmartDashboard.putNumber("Drive/Left command", m_frontLeft.get());
     SmartDashboard.putNumber("Drive/Right command", m_frontRight.get());
+    SmartDashboard.putNumber("Drive/Speed limit percent", m_outputPercent);
+  }
+
+  private void applyOutputLimit() {
+    m_differentialDrive.setMaxOutput(m_outputPercent / 100.0);
   }
 
   private static void configure(SparkMax motor, SparkMaxConfig config) {

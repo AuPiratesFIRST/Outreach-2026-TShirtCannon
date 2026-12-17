@@ -25,6 +25,11 @@ public class RobotContainer {
         m_drive
             .run(() -> m_drive.tankDrive(-m_driver.getLeftY(), -m_driver.getRightY()))
             .withName("TankDrive"));
+
+    // One click, one step. These do not require the drive, so tank drive keeps feeding
+    // the motors on the cycle the cap changes.
+    m_driver.leftStick().onTrue(Commands.runOnce(m_drive::shiftDown).withName("ShiftDown"));
+    m_driver.rightStick().onTrue(Commands.runOnce(m_drive::shiftUp).withName("ShiftUp"));
   }
 
   public Command getAutonomousCommand() {

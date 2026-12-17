@@ -25,8 +25,14 @@ public final class Constants {
     public static final boolean kInvertBackLeft = false;
     public static final boolean kInvertBackRight = false;
 
-    /** NEO stator limit, amps. Each controller has its own limit. */
-    public static final int kCurrentLimitAmps = 40;
+    /** Fuse on each SparkMax power channel, amps. */
+    public static final int kFuseAmps = 30;
+
+    /**
+     * Per-motor current limit, amps. Each SparkMax has its own. Kept at the fuse so a stall folds
+     * the controller back before the fuse opens.
+     */
+    public static final int kCurrentLimitAmps = 30;
 
     /** Bus voltage the leaders compensate to, so sag does not change the stick feel. */
     public static final double kNominalVoltage = 12.0;
@@ -37,8 +43,14 @@ public final class Constants {
     /** Stick travel inside this band is stopped, then the rest of the throw is rescaled. */
     public static final double kDeadband = 0.05;
 
-    /** Scales both sides after the stick math. Drop this for a crowded gym. */
-    public static final double kMaxOutput = 1.0;
+    /** Speed cap on enable, percent of full output. Left stick click cannot go under this. */
+    public static final int kMinOutputPercent = 50;
+
+    /** Right stick click cannot take the cap over this. */
+    public static final int kMaxOutputPercent = 100;
+
+    /** One stick click moves the cap by this many percent of full output. */
+    public static final int kOutputStepPercent = 10;
 
     /** Squares the sticks so small movements are finer. Sign is preserved. */
     public static final boolean kSquareInputs = true;
