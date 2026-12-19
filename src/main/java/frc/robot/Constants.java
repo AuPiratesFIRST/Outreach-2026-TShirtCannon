@@ -44,7 +44,7 @@ public final class Constants {
     public static final double kDeadband = 0.05;
 
     /** Speed cap on enable, percent of full output. Left stick click cannot go under this. */
-    public static final int kMinOutputPercent = 50;
+    public static final int kMinOutputPercent = 30;
 
     /** Right stick click cannot take the cap over this. */
     public static final int kMaxOutputPercent = 100;

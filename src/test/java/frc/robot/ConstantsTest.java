@@ -28,4 +28,11 @@ class ConstantsTest {
   void currentLimitStaysAtOrUnderTheFuse() {
     assertTrue(Constants.Drive.kCurrentLimitAmps <= Constants.Drive.kFuseAmps);
   }
+
+  @Test
+  void driveSpeedBandIsThirtyToFullInTenPercentSteps() {
+    assertEquals(30, Constants.Drive.kMinOutputPercent);
+    assertEquals(100, Constants.Drive.kMaxOutputPercent);
+    assertEquals(10, Constants.Drive.kOutputStepPercent);
+  }
 }

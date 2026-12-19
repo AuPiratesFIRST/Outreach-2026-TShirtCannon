@@ -78,14 +78,14 @@ public class DriveSubsystem extends SubsystemBase {
     applyOutputLimit();
   }
 
-  /** One click of the left stick. Stops at half output. */
+  /** One click of the left stick. Stops at the minimum output. */
   public void shiftDown() {
     m_outputPercent = nextOutputPercent(m_outputPercent, -Constants.Drive.kOutputStepPercent);
     applyOutputLimit();
   }
 
   /**
-   * Next speed cap, in percent. The result stays inside the half-to-full band.
+   * Next speed cap, in percent. The result stays inside the min-to-max band.
    *
    * @param currentPercent current cap
    * @param deltaPercent signed step, percent of full output

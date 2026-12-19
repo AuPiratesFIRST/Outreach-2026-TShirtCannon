@@ -23,15 +23,17 @@ The sticks also drive if the robot is enabled in autonomous. There is no auto ro
 
 ## Speed
 
-The robot enables at half speed. Each click moves one step. The slow end is half. The fast end is full.
+The robot enables at 30% speed. Each click moves one step. The slow end is 30%. The fast end is full.
 
 | Control | What it does |
 | --- | --- |
-| Press the left stick | Slow down 10%. Stops at half. |
+| Press the left stick | Slow down 10%. Stops at 30%. |
 | Press the right stick | Speed up 10%. Stops at full. |
 
 | Cap | Volts at a full stick |
 | --- | --- |
+| 30% | 3.6 |
+| 40% | 4.8 |
 | 50% | 6.0 |
 | 60% | 7.2 |
 | 70% | 8.4 |
